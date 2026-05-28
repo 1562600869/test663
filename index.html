@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>设计项目管理</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 设计项目管理</h1>
+            <button class="btn-primary" onclick="openProjectModal()">+ 新建项目</button>
+        </header>
+
+        <section class="financial-board">
+            <h2>资金看板</h2>
+            <div class="financial-cards">
+                <div class="fin-card">
+                    <div class="fin-label">在手项目总合同额</div>
+                    <div class="fin-value" id="in-hand">¥0.00</div>
+                </div>
+                <div class="fin-card warning">
+                    <div class="fin-label">已交付待收款</div>
+                    <div class="fin-value" id="delivered-pending">¥0.00</div>
+                </div>
+                <div class="fin-card success">
+                    <div class="fin-label">已收款</div>
+                    <div class="fin-value" id="received">¥0.00</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="projects-section">
+            <h2>项目列表</h2>
+            <div id="projects-list" class="projects-list"></div>
+        </section>
+    </div>
+
+    <div id="project-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>新建项目</h3>
+                <button class="close" onclick="closeProjectModal()">&times;</button>
+            </div>
+            <form id="project-form" onsubmit="createProject(event)">
+                <div class="form-group">
+                    <label>客户名称 *</label>
+                    <input type="text" id="client-name" required>
+                </div>
+                <div class="form-group">
+                    <label>项目名称 *</label>
+                    <input type="text" id="project-name" required>
+                </div>
+                <div class="form-group">
+                    <label>项目阶段 *</label>
+                    <select id="project-stage" required>
+                        <option value="需求沟通">需求沟通</option>
+                        <option value="方案设计">方案设计</option>
+                        <option value="修改迭代">修改迭代</option>
+                        <option value="验收交付">验收交付</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>开始日期 *</label>
+                        <input type="date" id="start-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>预计交付日期 *</label>
+                        <input type="date" id="expected-date" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>合同金额（元） *</label>
+                    <input type="number" id="contract-amount" min="0" step="0.01" required>
+                </div>
+                <button type="submit" class="btn-primary btn-full">创建项目</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="detail-modal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 id="detail-title">项目详情</h3>
+                <button class="close" onclick="closeDetailModal()">&times;</button>
+            </div>
+            <div id="detail-content"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
